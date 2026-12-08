@@ -54,7 +54,7 @@ for img in range(100):
         rows.append(column)
     randimages.append(rows)
     randimagescores.append(0)
-
+framse=[]
 lastbest=0
 shouldgo=True
 fr=0
@@ -102,16 +102,17 @@ while shouldgo:
                         n=row+column*10
                         col=randimages[n][x][y]*255
                         pygame.draw.rect(screen,(col,col,col),(x+row*64,y+column*64,1,1))
-    if randimagescores[0]-lastbest<7 and randimagescores[0]-lastbest>0:
+    if randimagescores[0]-lastbest<25 and randimagescores[0]-lastbest>0:
         shouldgo= False
     tmp=-2000000000
     for h in range(len(simto)):
-        pygame.draw.rect(screen,(0,255,0),(0,330+12*h,int(40/(-simto[h])),10))
+        pygame.draw.rect(screen,(0,255,0),(0,320+(200/len(simto))*h,int(40/(-simto[h])),(200/len(simto))-1))
         if simto[h]>tmp:
             screen.blit(pygame.image.load(rawlist[h]),(400,400))
             tmp=simto[h]
         
     pygame.image.save(screen, "resultstimelapse/frame"+str(fr)+".png")
+    framse.append("resultstimelapse/frame"+str(fr)+".png")
     pygame.display.flip()
     fr+=1
     lastbest=randimagescores[0]
@@ -143,3 +144,12 @@ for x in range(64):
         col=randimages[0][x][y]*255
         pygame.draw.rect(screen,(col,col,col),(x,y,1,1))
 pygame.image.save(screen, "final.png")
+
+ima2ges=[]
+for img in framse:
+    ima2ges.append(Image.open(img))
+ima2ges[0].save('resultstimelapse/gif.gif',
+    save_all=True, append_images=ima2ges[1:], optimize=False, duration=1, loop=0)
+import os
+for img in framse:
+    os.remove(img)
