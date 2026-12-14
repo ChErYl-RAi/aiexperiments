@@ -10,6 +10,10 @@ import sys
 import matplotlib.pyplot as plt
 import pandas as pd
 
+
+def sigmoid(x):   # i feel so sigma :sungle:
+    return 1 / (1 + math.exp(-x))
+
 vowels=["i","e","a","o","u"]
 v_frontness=[1,1,0.5,0,0]
 v_openness=[0,0.5,1,0.5,0]
@@ -20,22 +24,18 @@ c_type  =  [ 1 , 0 , 0 , 1 , 0 , 1 ,0.5, 1 ,0.5, 1 ,0.5,0.5, 1 , 0 ,0.5, 1 , 1 ,
 
 
 neuronweights=[
-    random.random(),
-    random.random(),
-    random.random(),
-    random.random(),
-    random.random(),
-    random.random(),
-    random.random(),
-    random.random(),
-    random.random(),
-    random.random()
+    random.uniform(-0.5, 0.5),
+    random.uniform(-0.5, 0.5),
+    random.uniform(-0.5, 0.5),
+    random.uniform(-0.5, 0.5),
+    random.uniform(-0.5, 0.5),
+    random.uniform(-0.5, 0.5),
+    random.uniform(-0.5, 0.5),
+    random.uniform(-0.5, 0.5),
+    random.uniform(-0.5, 0.5),
+    random.uniform(-0.5, 0.5)
 ]
-def normalize():
-    totalweight=sum(neuronweights)
-    for weight in range(len(neuronweights)):
-        neuronweights[weight]=neuronweights[weight]/totalweight
-normalize()
+bias = random.uniform(-1, 1)
 #print(neuronweights)
 neuronlux=[
     0.5,
@@ -49,11 +49,10 @@ neuronlux=[
     0.5,
     0.5
 ]
-learning_rate = 0.05
+learning_rate = 0.4
 
 responses=["bouba","ambiguous","kiki"]
 pertime=[neuronweights.copy()]
-
 while True:
     input1=random.randrange(len(consonants))
     input2=random.randrange(len(vowels))
@@ -73,22 +72,23 @@ while True:
     neuronlux[8]=v_frontness[input4]*0.8
     neuronlux[9]=v_openness[input4]*0.8+c_type[input3]*0.2
     #print(neuronlux)
-    machine=0
-    macharray=[]
+    machine = bias
+    macharray = []
     for weight in range(len(neuronweights)):
-        machine+=neuronweights[weight]*neuronlux[weight]
-        macharray.append(neuronweights[weight]*neuronlux[weight])
+        machine += neuronweights[weight] * neuronlux[weight]
+        macharray.append(neuronweights[weight] * neuronlux[weight])
+    machine = sigmoid(machine)
     #print(macharray)
     test_maker=consonants[input1]+vowels[input2]+consonants[input3]+vowels[input4]
     print(">>>>     ",test_maker.upper())
-    print("bouba or kiki?\n1 bouba\n2 ambiguous\n3 kiki")
+    print("bouba or kiki?\n0 bouba\n1 kiki")
     try:
         should = int(input(" >"))
     except KeyboardInterrupt:
         sys.exit()
     except:
         should=0
-    while should==0:
+    while should==-1:
         bingus=pd.DataFrame(pertime)
         bingus.to_csv("neuronsovertime.csv")
         for i in range(len(neuronweights)):
@@ -104,13 +104,18 @@ while True:
             sys.exit()
         except:
             should=0
+            
     if machine<0.5:
-        print(">>>      machine answer: BOUBA (", machine*3+1,")")
+        print(">>>      machine answer: BOUBA (", machine,")")
     else:
-        print(">>>      machine answer: KIKI (", machine*3+1,")")
-    errmargin=should-(machine*3+1)
+        print(">>>      machine answer: KIKI (", machine,")")
+    errmargin = should - machine
+    delta = errmargin * machine * (1 - machine)
     print("error margin = ", errmargin)
     for weight in range(len(neuronweights)):
-        neuronweights[weight] += learning_rate*errmargin*neuronlux[weight]
+        neuronweights[weight] += (
+            learning_rate * delta * neuronlux[weight]
+        )
+    bias += learning_rate * delta
     #normalize()
     pertime.append(neuronweights.copy())
