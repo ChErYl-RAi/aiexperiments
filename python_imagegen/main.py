@@ -6,6 +6,7 @@ from pygame.locals import *
 pygame.init()
 threshold=int(input("input thresshold (recommended 20000-30000)      "))
 sg= input("save gif? Y/n      ").lower() == "y"
+rmore= input("add random favor? Y/n      ").lower() == "y"
 screen = pygame.display.set_mode((640, 520))
 
 # to store files in a list
@@ -34,15 +35,16 @@ for fil in rawlist:
         rows.append(column)
     dataset.append(rows)
 
-for i in range(random.randint(1,7)):
-    dataset.append(random.choice(dataset))
-for i in range(random.randint(3,5)):
-    dataset.append(random.choice(dataset))
-    dataset.append(random.choice(dataset))
-for i in range(random.randint(1,3)):
-    dataset.append(random.choice(dataset))
-    dataset.append(random.choice(dataset))
-    dataset.append(random.choice(dataset))
+if rmore:
+    for i in range(random.randint(1,7)):
+        dataset.append(random.choice(dataset))
+    for i in range(random.randint(3,5)):
+        dataset.append(random.choice(dataset))
+        dataset.append(random.choice(dataset))
+    for i in range(random.randint(1,3)):
+        dataset.append(random.choice(dataset))
+        dataset.append(random.choice(dataset))
+        dataset.append(random.choice(dataset))
 
 #print(dataset)
 
@@ -180,16 +182,9 @@ while shouldgo:
                 scorenew = 0
                 for srcimg in dataset:
                     score-=abs(orig-srcimg[x][y])
-                    if rampup:
-                        scorenew-=abs(randtmp-srcimg[x][y])
-                    else:
-                        scorenew-=abs((orig*0.4+randtmp*0.6)-srcimg[x][y])
+                    scorenew-=abs(randtmp-srcimg[x][y])
                 if scorenew>score:
-                    if rampup:
-                        randimages[randimgnum+30][x][y]=randtmp
-                    else:
-                        randimages[randimgnum+30][x][y]=orig*0.4+randtmp*0.6
-                
+                    randimages[randimgnum+30][x][y]=randtmp
         
 
 screen = pygame.display.set_mode((64, 64))

@@ -9,5 +9,6 @@ for (root, dirs, file) in os.walk("dataset/"):
 
 for dir in rawlist:
     img = Image.open(dir)
+    img=img.convert("RGB")
     res = img.resize((64, 64))
     res.save(dir)
