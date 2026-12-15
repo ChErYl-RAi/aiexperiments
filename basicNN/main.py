@@ -1,14 +1,27 @@
-# BOUBA OR KIKI
-# A STUPID ANN
-# BY CHERYL DARCY LAKES
+for i in range(50):
+    print("")
+print("     soft OR hard    ")
+print("    A STUPID* ANN    ")
+print("BY CHERYL DARCY LAKES")
+print("                               *as in, insignificant. i am not trying to insult the machine's intellect")
+print("---------------------")
+print("instructions:")
+print(" - you will be shown random 4 letter CVCV words")
+print(" - you will respond whether it is hard (in which case, you will respond 0)")
+print("   or soft (in which case you will respond 1)")
+print(" - if you are indecise, respond 2, which will be replaced with 0.5")
+print(" - to export all your data, or see how all the neurons have evolved, answer -1")
+print("")
+input("press ENTER to start")
 
-for i in range(500):
+
+for i in range(50):
     print("")
 import random
 import math
 import sys
 import matplotlib.pyplot as plt
-import pandas as pd
+import json
 
 
 def sigmoid(x):   # i feel so sigma :sungle:
@@ -51,7 +64,20 @@ neuronlux=[
 ]
 learning_rate = 0.4
 
-responses=["bouba","ambiguous","kiki"]
+neuronnames=[
+    "1st letter frontalness",
+    "1st letter voicedness",
+    "1st letter type",
+    "2nd letter frontalness",
+    "2nd letter openness",
+    "3rd letter frontalness",
+    "3rd letter voicedness",
+    "3rd letter type",
+    "4th letter frontalness",
+    "4th letter openness",
+]
+
+responses={}
 pertime=[neuronweights.copy()]
 while True:
     input1=random.randrange(len(consonants))
@@ -69,7 +95,7 @@ while True:
     neuronlux[6]=c_voiced[input3]
     neuronlux[7]=c_type[input3]
     
-    neuronlux[8]=v_frontness[input4]*0.8
+    neuronlux[8]=v_frontness[input4]*0.8+(1-c_frontal[input1])*0.2
     neuronlux[9]=v_openness[input4]*0.8+c_type[input3]*0.2
     #print(neuronlux)
     machine = bias
@@ -81,34 +107,43 @@ while True:
     #print(macharray)
     test_maker=consonants[input1]+vowels[input2]+consonants[input3]+vowels[input4]
     print(">>>>     ",test_maker.upper())
-    print("bouba or kiki?\n0 bouba\n1 kiki")
-    try:
-        should = int(input(" >"))
-    except KeyboardInterrupt:
-        sys.exit()
-    except:
-        should=0
-    while should==-1:
-        bingus=pd.DataFrame(pertime)
-        bingus.to_csv("neuronsovertime.csv")
-        for i in range(len(neuronweights)):
-            plt.plot([time[i] for time in pertime], label=f"neuron nº {i}")
-        plt.legend()
-        plt.xlabel("Iterations")
-        plt.ylabel("Weight")
-        plt.title("Neuron weights over time")
-        plt.show()
+    print("soft or hard?\n0 soft\n1 hard")
+    if test_maker in responses.keys():
+        should=responses[test_maker]
+    else:
         try:
             should = int(input(" >"))
         except KeyboardInterrupt:
             sys.exit()
         except:
             should=0
-            
+        while should==-1:
+            print(responses)
+            bingus=responses.copy()
+            bingus["neurons"]=neuronweights.copy()
+            bingus["neuron_history"]=pertime.copy()
+            json.dump(responses,"data.json")
+            for i in range(len(neuronweights)):
+                plt.plot([time[i] for time in pertime], label=neuronnames[i])
+            plt.legend()
+            plt.xlabel("Iterations")
+            plt.ylabel("Weight")
+            plt.title("Neuron weights over time")
+            plt.show()
+            try:
+                should = int(input(" >"))
+            except KeyboardInterrupt:
+                sys.exit()
+            except:
+                should=0
+        if should==2:should=0.5
+        should=min(should,1)
+        should=max(should,0)
+    responses[test_maker]=should
     if machine<0.5:
-        print(">>>      machine answer: BOUBA (", machine,")")
+        print(">>>      machine answer: soft (", machine,")")
     else:
-        print(">>>      machine answer: KIKI (", machine,")")
+        print(">>>      machine answer: hard (", machine,")")
     errmargin = should - machine
     delta = errmargin * machine * (1 - machine)
     print("error margin = ", errmargin)

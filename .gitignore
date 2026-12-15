@@ -1,3 +1,6 @@
 python_imagegen/*/*.png
 python_imagegen/*.png
 *csv
+*/build/
+*/dist/
+*.spec
