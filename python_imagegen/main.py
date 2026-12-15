@@ -1,13 +1,106 @@
 import os
+import sys
 from PIL import Image
 import random
 import pygame
 from pygame.locals import *
+
+# Designed with https://visualtkinter.com - paste this file into File > Import there to edit it visually
+import tkinter as tk
+from tkinter import ttk
+global prethreshold
+global presg
+prethreshold=0
+presg= False
+global proceed
+proceed=False
+
+global rb
+rb=0
+
+
+class Application:
+    def __init__(self, root):
+        self.root = root
+        root.title("Deadgirl Evolutionary Image Generator Setup")
+        root.geometry("420x280")
+        root
+
+        self.savegif_var = tk.IntVar()
+        self.savegif_var.set(1)
+        self.bias_var = tk.IntVar()
+        self.bias_var.set(1)
+
+        self.title = tk.Label(root, text="Deadgirl Evolutionary Image Generator", font=("Helvetica", 10, "bold"))
+        self.title.place(x=80, y=20, width=260, height=30)
+
+        self.threshold = tk.Scale(root, from_=1000, to=100000, orient="horizontal")
+        self.threshold.place(x=85, y=75, width=250, height=50)
+
+        self.savegif = tk.Checkbutton(root, text="Save gif?", variable=self.savegif_var)
+        self.savegif.place(x=170, y=125, width=80, height=30)
+
+        self.savegif = tk.Checkbutton(root, text="Add random bias?", variable=self.bias_var)
+        self.savegif.place(x=85, y=160, width=250, height=30)
+
+        self.enter = tk.Button(root, text="enter", command=self.on_enter)
+        self.enter.place(x=162, y=230, width=96, height=32)
+
+    def on_enter(self):
+        global prethreshold
+        global presg
+        if self.savegif_var.get()==1:
+            presg=True
+        prethreshold=int(self.threshold.get())
+        global proceed
+        global rb
+        rb=self.bias_var.get()==1
+        proceed=True
+        root.quit()
+        root.destroy()
+        
+
+
+if __name__ == "__main__":
+    root = tk.Tk()
+    app = Application(root)
+    root.mainloop()
+
+threshold=prethreshold
+sg= presg
+rmore=rb
+if not proceed:
+    sys.exit()
+
 pygame.init()
-threshold=int(input("input thresshold (recommended 20000-30000)      "))
-sg= input("save gif? Y/n      ").lower() == "y"
-rmore= input("add random favor? Y/n      ").lower() == "y"
-screen = pygame.display.set_mode((640, 520))
+if sg:
+    screen = pygame.display.set_mode((640, 520))
+else:
+    screen=0
+    class Application:
+        def __init__(self, root):
+            def on_closing():
+                print("no")
+            self.root = root
+            root.title("Main")
+            root.geometry("200x120")
+            root.overrideredirect(True)
+            root.protocol("WM_DELETE_WINDOW", on_closing)
+            root.update_idletasks()
+            root.geometry(
+                f"+{(root.winfo_screenwidth() - 200) // 2}"
+                f"+{(root.winfo_screenheight() - 120) // 2}"
+            )
+
+            self.label1 = tk.Label(root, text="girls are generating... please wait peacefully", wraplength=200)
+            self.label1.place(x=0, y=0, width=200, height=120)
+                
+
+
+    if __name__ == "__main__":
+        root = tk.Tk()
+        app = Application(root)
+        root.update()
 
 # to store files in a list
 rawlist = []
