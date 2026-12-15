@@ -86,7 +86,9 @@ responses={}
 pertime=[neuronweights.copy()]
 if a.exists():
     pertime=filedata["neuron_history"]
-    responses=filedata
+    for dat in filedata.keys():
+        if len(dat)<=5:
+            responses[dat]=filedata[dat]
 while True:
     input1=random.randrange(len(consonants))
     input2=random.randrange(len(vowels))
