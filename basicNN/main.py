@@ -11,6 +11,7 @@ print(" - you will respond whether it is hard (in which case, you will respond 0
 print("   or soft (in which case you will respond 1)")
 print(" - if you are indecise, respond 2, which will be replaced with 0.5")
 print(" - to export all your data, or see how all the neurons have evolved, answer -1")
+print("  --- help me train this! send your data.json to cheryl (at) deadgirl (dot) moe ---")
 print("")
 input("press ENTER to start")
 
