@@ -79,12 +79,12 @@ neuronnames=[
     "4th letter frontalness",
     "4th letter openness",
 ]
-if a.exists:
+if a.exists():
     neuronweights=filedata["neurons"]
 
 responses={}
 pertime=[neuronweights.copy()]
-if a.exists:
+if a.exists():
     pertime=filedata["neuron_history"]
     responses=filedata
 while True:
