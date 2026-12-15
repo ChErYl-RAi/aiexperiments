@@ -14,7 +14,7 @@ print(" - to export all your data, or see how all the neurons have evolved, answ
 print("")
 input("press ENTER to start")
 
-
+filedata={}
 for i in range(50):
     print("")
 import random
@@ -22,7 +22,10 @@ import math
 import sys
 import matplotlib.pyplot as plt
 import json
-
+from pathlib import Path
+a = Path("data.json")
+if a.exists():
+    filedata=json.load(open("data.json","r"))
 
 def sigmoid(x):   # i feel so sigma :sungle:
     return 1 / (1 + math.exp(-x))
@@ -76,9 +79,14 @@ neuronnames=[
     "4th letter frontalness",
     "4th letter openness",
 ]
+if a.exists:
+    neuronweights=filedata["neurons"]
 
 responses={}
 pertime=[neuronweights.copy()]
+if a.exists:
+    pertime=filedata["neuron_history"]
+    responses=filedata
 while True:
     input1=random.randrange(len(consonants))
     input2=random.randrange(len(vowels))
