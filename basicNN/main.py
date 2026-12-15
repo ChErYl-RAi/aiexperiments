@@ -122,7 +122,7 @@ while True:
             bingus=responses.copy()
             bingus["neurons"]=neuronweights.copy()
             bingus["neuron_history"]=pertime.copy()
-            json.dump(bingus, open("data.json","w"))
+            json.dump(bingus, open("data.json","w"),separators=(",\n",":"))
             for i in range(len(neuronweights)):
                 plt.plot([time[i] for time in pertime], label=neuronnames[i])
             plt.legend()
