@@ -107,7 +107,7 @@ while True:
     neuronlux[6]=c_voiced[input3]
     neuronlux[7]=c_type[input3]
     
-    neuronlux[8]=v_frontness[input4]*0.8+(1-c_frontal[input1])*0.2
+    neuronlux[8]=v_frontness[input4]*0.8+(1-c_frontal[input3])*0.2
     neuronlux[9]=v_openness[input4]*0.8+c_type[input3]*0.2
     #print(neuronlux)
     machine = bias
