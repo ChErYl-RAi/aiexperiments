@@ -1,14 +1,14 @@
 for i in range(50):
     print("")
-print("     soft OR hard    ")
+print("     blunt OR sharp    ")
 print("    A STUPID* ANN    ")
 print("BY CHERYL DARCY LAKES")
 print("                               *as in, insignificant. i am not trying to insult the machine's intellect")
 print("---------------------")
 print("instructions:")
 print(" - you will be shown random 4 letter CVCV words")
-print(" - you will respond whether it is hard (in which case, you will respond 0)")
-print("   or soft (in which case you will respond 1)")
+print(" - you will respond whether it is sharp (in which case, you will respond 0)")
+print("   or blunt (in which case you will respond 1)")
 print(" - if you are indecise, respond 2, which will be replaced with 0.5")
 print(" - to export all your data, or see how all the neurons have evolved, answer -1")
 print("  --- help me train this! send your data.json to cheryl (at) deadgirl (dot) moe ---")
@@ -37,7 +37,7 @@ v_openness=[0,0.5,1,0.5,0]
 consonants=["q","w","r","t","y","p","s","d","f","g","h","j","k","l","z","x","c","v","b","n","m"]
 c_frontal =[ 0 , 1,  0.5,0.5,0 , 1 , 0.5,0.5,1 , 0 , 0 , 0 , 0 , 0.5,0.5,0 , 0 , 1 , 1 , 0.5,1 ]   # how front a consonant is. for this purpose anything glottal is velar
 c_voiced = [ 0 , 1 , 1 , 0 , 1 , 0 , 0 , 1 , 0 , 1 , 0 , 1 , 0 , 1 , 1 , 0 , 0 , 1 , 1 , 1 , 1 ]   # if consonant is voiced
-c_type  =  [ 1 , 0 , 0 , 1 , 0 , 1 ,0.5, 1 ,0.5, 1 ,0.5,0.5, 1 , 0 ,0.5, 1 , 1 ,0.5, 1 , 0 , 0 ]   # 1 = plosive   .5 = fricatives/affricates   0 = approximant
+c_type  =  [ 1 , 0 , 0 , 1 , 0 , 1 ,0.2, 1 ,0.2, 1 ,0.2,0.2, 1 , 0 ,0.2, 1 , 1 ,0.2, 1 , 0 , 0 ]   # 1 = plosive   .2 = fricatives/affricates   0 = approximant
 
 
 neuronweights=[
@@ -119,9 +119,10 @@ while True:
     #print(macharray)
     test_maker=consonants[input1]+vowels[input2]+consonants[input3]+vowels[input4]
     print(">>>>     ",test_maker.upper())
-    print("soft or hard?\n0 soft\n1 hard")
+    print("blunt or sharp?\n0 blunt\n1 sharp")
     if test_maker in responses.keys():
         should=responses[test_maker]
+        print("AUTORESPONSE: ", responses[test_maker])
     else:
         try:
             should = int(input(" >"))
@@ -153,10 +154,12 @@ while True:
         should=min(should,1)
         should=max(should,0)
     responses[test_maker]=should
-    if machine<0.5:
-        print(">>>      machine answer: soft (", machine,")")
+    if machine<0.55 and machine > 0.45:
+        print(">>>      machine answer: ???? (", machine,")")
+    elif machine<0.5:
+        print(">>>      machine answer: blunt (", machine,")")
     else:
-        print(">>>      machine answer: hard (", machine,")")
+        print(">>>      machine answer: sharp (", machine,")")
     errmargin = should - machine
     delta = errmargin * machine * (1 - machine)
     print("error margin = ", errmargin)
