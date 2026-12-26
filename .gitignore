@@ -4,3 +4,5 @@ python_imagegen/*.png
 */build/
 */dist/
 *.spec
+*/__*__
+*/__pycache__

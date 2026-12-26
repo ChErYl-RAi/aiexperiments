@@ -1,0 +1,171 @@
+w=[]
+
+import random
+
+def generate_random_coords():
+    tmp=[]
+    for i in range(8):
+        tmp.append(random.random()*2-1)
+    return tmp
+tmp_nl="""Apple
+Book
+Chair
+Table
+Dog
+Cat
+Ball
+House
+School
+Teacher
+Student
+Pen
+Pencil
+Bag
+Door
+Window
+Car
+Bus
+Train
+Bicycle
+Road
+Tree
+Flower
+Grass
+Sun
+Moon
+Star
+Sky
+Cloud
+Rain
+Water
+Milk
+Bread
+Rice
+Egg
+Cake
+Banana
+Orange
+Mango
+Potato
+Mother
+Father
+Brother
+Sister
+Friend
+Baby
+Child
+Family
+Man
+Woman
+Boy
+Girl
+Hand
+Head
+Eye
+Ear
+Nose
+Mouth
+Foot
+Leg
+Arm
+Hair
+Shirt
+Dress
+Shoes
+Hat
+Clock
+Phone
+Computer
+Television
+Camera
+Toy
+Box
+Cup
+Plate
+Spoon
+Fork
+Bottle
+Bed
+Pillow
+Room
+Kitchen
+Garden
+Park
+Shop
+Market
+Hospital
+Bird
+Fish
+Cow
+Horse""".lower().split("\n")
+
+for word in tmp_nl:
+    tmp={
+        "word":word,
+        "is_adj":False,
+        "coords":generate_random_coords()
+    }
+    w.append(tmp)
+
+tmp_al="""Big
+Small
+Tall
+Short
+Long
+Wide
+Thin
+Thick
+Fat
+Slim
+Happy
+Sad
+Angry
+Kind
+Nice
+Good
+Bad
+Beautiful
+Ugly
+Pretty
+Young
+Old
+New
+Clean
+Dirty
+Hot
+Cold
+Warm
+Cool
+Soft
+Hard
+Easy
+Difficult
+Fast
+Slow
+Strong
+Weak
+Rich
+Poor
+Hungry
+Thirsty
+Tired
+Busy
+Lazy
+Funny
+Clever
+Smart
+Friendly
+Quiet
+Loud""".lower().split("\n")
+
+
+for word in tmp_al:
+    tmp={
+        "word":word,
+        "is_adj":True,
+        "coords":generate_random_coords()
+    }
+    w.append(tmp)
+
+
+
